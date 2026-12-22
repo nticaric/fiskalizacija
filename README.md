@@ -102,6 +102,14 @@ echo $qrGenerator->generateUrl(); // Output the URL
 //echo $qrGenerator->getQrCode(); // Output the base64-encoded QR code image
 ```
 
+### Zaštitni kod izdavatelja (ZKI) od 1. siječnja 2027.
+
+Od 1. siječnja 2027. zaštitni kod izdavatelja (ZKI) izračunava se pomoću RSA-SHA256 potpisa umjesto RSA-SHA1 potpisa.
+Metoda `generirajZastKod` potpis bira prema datumu izdavanja računa koji joj je predan (`dd.mm.gggg ...`):
+za račune izdane do 31. prosinca 2026. koristi RSA-SHA1, a za račune izdane od 1. siječnja 2027. RSA-SHA256.
+Zato se zaštitni kod ranije izdanog računa i dalje može ponovno izračunati, a nova verzija paketa može se
+instalirati i prije 1. siječnja 2027. Ako datum ne počinje s `dd.mm.gggg`, potpisuje se s RSA-SHA1 kao i do sada.
+
 ### OpenSSL 3
 
 Ukoliko dobivate error:
